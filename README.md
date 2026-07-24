@@ -29,6 +29,13 @@ CLI (`pipx install nlm`).
 Ephemeral OpenShift cluster provisioning via Gangway API and remote Playwright
 browser server deployment for E2E testing.
 
+### triage
+
+GitHub issue backlog triage: scans all open quay/quay issues, applies a
+multi-stage enrichment pipeline (GraphQL inventory → preliminary scoring → deep
+evidence review → linked PROJQUAY enrichment), and produces an evidence-based
+top-five ranking by production impact.
+
 ## Installation
 
 ### Via Lola (recommended)
@@ -45,6 +52,7 @@ uvx --python 3.13 --from lola-ai lola mod add https://github.com/quay/ai-helpers
 uvx --python 3.13 --from lola-ai lola mod add https://github.com/quay/ai-helpers.git --module-content=plugins/jira
 uvx --python 3.13 --from lola-ai lola mod add https://github.com/quay/ai-helpers.git --module-content=plugins/konflux
 uvx --python 3.13 --from lola-ai lola mod add https://github.com/quay/ai-helpers.git --module-content=plugins/openshift-testing
+uvx --python 3.13 --from lola-ai lola mod add https://github.com/quay/ai-helpers.git --module-content=plugins/triage
 
 # Install to your project
 lola install dev -a claude-code ./my-project
@@ -61,6 +69,7 @@ https://github.com/quay/ai-helpers.git@main --module-content=plugins/dev
 https://github.com/quay/ai-helpers.git@main --module-content=plugins/jira
 https://github.com/quay/ai-helpers.git@main --module-content=plugins/konflux
 https://github.com/quay/ai-helpers.git@main --module-content=plugins/openshift-testing
+https://github.com/quay/ai-helpers.git@main --module-content=plugins/triage
 ```
 
 Then sync all modules:
@@ -131,9 +140,12 @@ ai-helpers/
 │   │   ├── skills/             # konflux-advisor
 │   │   ├── scripts/            # Lola post-install hook
 │   │   └── lola.yaml           # Lola module metadata
-│   └── openshift-testing/      # Cluster + browser testing
-│       ├── skills/             # cluster-provision, remote-playwright
-│       ├── scripts/            # Provisioning scripts
+│   ├── openshift-testing/      # Cluster + browser testing
+│   │   ├── skills/             # cluster-provision, remote-playwright
+│   │   ├── scripts/            # Provisioning scripts
+│   │   └── lola.yaml           # Lola module metadata
+│   └── triage/                 # Issue backlog prioritization
+│       ├── skills/             # quay-issue-priority
 │       └── lola.yaml           # Lola module metadata
 ├── scripts/
 │   └── lola-post-install.sh    # Shared post-install hook (symlinked by plugins)
